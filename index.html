@@ -224,6 +224,11 @@ svg.line{fill: none;stroke-width: 2;animation: moving .7s linear infinite altern
 	<span>Aku Ada Sesuatu Nih 🤣❤️</span>
 </b></p>
 
+<p><b><img src="https://htmlku.com/0/panda/terlope.gif"/><br>
+	<span id="tekstunggu">Klik 4 LOVE di Bawah! 😆❤️</span><br>
+	<span id="kolomlove" style="font-size:30px;letter-spacing:6px;cursor:pointer"><span class="loveclick">🤍</span><span class="loveclick">🤍</span><span class="loveclick">🤍</span><span class="loveclick">🤍</span></span>
+</b></p>
+
 <p><b><img src="https://feeldreams.github.io/mikir.gif"/><br>
 	<span>Hai, <span id="namapenerima">Kamu</span> ✨</span>
 </b></p>
@@ -498,5 +503,21 @@ function multifungsi(){
     }
 </script>
 <!-- Sampai Sini -->
+
+<script>
+let loveclicked = 0;
+document.querySelectorAll('.loveclick').forEach(function(el){
+  el.addEventListener('click', function(e){
+    e.stopPropagation();
+    if(el.textContent.trim() === '❤️'){return;}
+    el.textContent = '❤️';
+    loveclicked++;
+    if(loveclicked === 4){
+      var tt = document.getElementById('tekstunggu'); if(tt){tt.textContent = 'Tunggu...';}
+      setTimeout(function(){ if(typeof multifungsi === 'function' && typeof aktigeser !== 'undefined' && aktigeser == 1){ multifungsi(); } }, 700);
+    }
+  });
+});
+</script>
 </body>
   </html>
