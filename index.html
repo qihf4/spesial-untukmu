@@ -189,7 +189,7 @@ svg.line{fill: none;stroke-width: 2;animation: moving .7s linear infinite altern
 <body>
 	
    <!-- Ganti Audio di sini -->
-   <audio src="https://feeldreams.github.io/audio/jamrud.mp3" id="linkmp3" class="sembunyi"></audio>
+   <audio src="https://feeldreams.github.io/audio/jamrud.mp3" id="linkmp3" class="sembunyi" loop></audio>
    
    <div id="bodyblur">
      <!-- Wallpaper / Background --><img src="https://feeldreams.github.io/wpeach.jpg" id="wallpaper"/>
@@ -290,7 +290,7 @@ document.addEventListener("click", function (e) {
 });
 </script>
 <script>
-const body = document.querySelector("body"); const iniwp = [];iden = 1; const swals = Swal.mixin({timer: 99999, allowOutsideClick: false, showConfirmButton: true, timerProgressBar: false, imageHeight: 90,}); const swalst = Swal.mixin({timer: 2600, allowOutsideClick: false, showConfirmButton: false, timerProgressBar: true, imageHeight: 90,}); audio = new Audio('' + linkmp3.src); ftganti=0;fungsi=0;fungsiAwal=0;deffotostiker=fotostiker.src;
+const body = document.querySelector("body"); const iniwp = [];iden = 1; const swals = Swal.mixin({timer: 99999, allowOutsideClick: false, showConfirmButton: true, timerProgressBar: false, imageHeight: 90,}); const swalst = Swal.mixin({timer: 2600, allowOutsideClick: false, showConfirmButton: false, timerProgressBar: true, imageHeight: 90,}); audio = new Audio('' + linkmp3.src); audio.loop = true; ftganti=0;fungsi=0;fungsiAwal=0;deffotostiker=fotostiker.src;
 /* Hati Berjatuhan */
 function berjatuhan() {
   const heart = document.createElement("div");
