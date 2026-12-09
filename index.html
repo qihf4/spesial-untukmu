@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Spesial Buat Kamu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.0.19/dist/sweetalert2.all.min.js"></script>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:'Josefin Sans',sans-serif;color:#fff;text-align:center;overflow:hidden;background:#111}
+  #wallpaper{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(3px) brightness(.65);z-index:-2}
+  #Content{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+  .heart{font-size:72px;cursor:pointer;animation:pulse 1.2s infinite;background:none;border:none}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+  .sticker{width:150px;height:150px;object-fit:contain;display:none;margin-bottom:12px}
+  blockquote{display:none;max-width:520px;background:rgba(0,0,0,.35);padding:20px;border-radius:16px;line-height:1.6;font-size:18px}
+  #Tombol{display:none;margin-top:18px} #Tombol a{background:#FF0040;color:#fff;padding:10px 26px;border-radius:999px;cursor:pointer;font-weight:700}
+  .heart-fall{position:fixed;top:-20px;color:#ff4d6d;animation:fall linear forwards;z-index:-1}
+  @keyframes fall{to{transform:translateY(105vh)}}
+  .final{display:none;max-width:520px;background:rgba(255,255,255,.92);color:#222;padding:22px;border-radius:16px;line-height:1.7}
+</style>
+</head>
+<body>
+<img id="wallpaper" src="https://feeldreams.github.io/wp6.jpg" alt=""/>
+<!-- Ganti audio di sini -->
+<audio id="linkmp3" src="https://feeldreams.github.io/sayangi/sayangi.mp3" loop></audio>
+
+<div id="Content">
+  <div id="start">
+    <img class="sticker" style="display:block;margin:0 auto" src="https://feeldreams.github.io/pandaputih.gif" alt=""/>
+    <button class="heart" onclick="mulai()">❤️</button>
+    <p>Sentuh LOVEnya!</p>
+  </div>
+
+  <img id="sticker" class="sticker" src="https://feeldreams.github.io/pusn.gif" alt=""/>
+  <blockquote id="bq">
+    <p id="teks"></p>
+  </blockquote>
+
+  <div class="final" id="final">
+    <h3>Happy Level Up Day! 🥳</h3>
+    <p>Semoga dengan bertambahnya usiamu sekarang, semesta makin sayang sama kamu yaa. Semua yang udah kamu perjuangin, semoga pelan-pelan bisa jadi nyata. Bahagia selalu, dan semoga kebahagiaan yang kamu rasakan hari ini terus berlanjut — selamanya 🫶</p>
+    <p><i>Best wishes for special people ✨</i></p>
+  </div>
+
+  <div id="Tombol"><a onclick="next()">Lanjut</a></div>
+</div>
+
+<script>
+// ===== Gampang diganti di sini =====
+const urutan = [
+  {gif:"https://feeldreams.github.io/pusn.gif", teks:"Alooo kamuuu 😋❤️"},
+  {gif:"https://feeldreams.github.io/mikir.gif", teks:"Aku Cuma Mau Bilang 🫣"},
+  {gif:"https://htmlku.com/0/panda/hearthappy.gif", teks:"Ciyee yang Hari Ini Ultah 😆"},
+  {gif:"https://i.ibb.co.com/nnqdmMN/hbd.gif", teks:"Happy Birthday yaaa! 🥳"},
+  {gif:"https://htmlku.com/0/panda/gemoy.gif", teks:"Moga Panjang Umur dan Sehat Selalu yaa 🥰"},
+];
+const nomorWA = ""; // isi nomor WA, contoh: 6281234567890
+// ===================================
+
+let i = -1;
+const audio = document.getElementById('linkmp3');
+setInterval(()=>{ const h=document.createElement('div'); h.className='heart-fall'; h.textContent='❤️'; h.style.left=Math.random()*95+'vw'; h.style.animationDuration=(Math.random()*3+2)+'s'; document.body.appendChild(h); setTimeout(()=>h.remove(),5000); }, 600);
+
+function mulai(){
+  document.getElementById('start').style.display='none';
+  audio.play().catch(()=>{});
+  document.getElementById('bq').style.display='block';
+  document.getElementById('Tombol').style.display='block';
+  next();
+}
+function next(){
+  i++;
+  if(i < urutan.length){
+    document.getElementById('sticker').src = urutan[i].gif;
+    document.getElementById('sticker').style.display='block';
+    document.getElementById('teks').textContent = urutan[i].teks;
+  } else if(i === urutan.length){
+    document.getElementById('bq').style.display='none';
+    document.getElementById('sticker').style.display='none';
+    document.getElementById('final').style.display='block';
+    document.querySelector('#Tombol a').textContent = '💌 Balas';
+  } else {
+    window.location = "https://api.whatsapp.com/send?phone=" + nomorWA + "&text=" + encodeURIComponent("Makasih yaa! 🥳❤️");
+  }
+}
+</script>
+</body>
+</html>
