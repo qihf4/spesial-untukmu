@@ -221,31 +221,39 @@ svg.line{fill: none;stroke-width: 2;animation: moving .7s linear infinite altern
      	
 <!-- Pesan -->
 <p><b><img src="https://feeldreams.github.io/pusn.gif"/><br>
-	<span>Alooo kamuuu 😋❤️</span>
+	<span>Aku Ada Sesuatu Nih 🤣❤️</span>
 </b></p>
 
 <p><b><img src="https://feeldreams.github.io/mikir.gif"/><br>
-	<span>Aku Cuma Mau Bilang 🫣</span>
+	<span>Hai, <span id="namapenerima">Kamu</span> ✨</span>
 </b></p>
 
 <p><b><img src="https://htmlku.com/0/panda/hearthappy.gif"/><br>
-	<span>Ciyee yang Hari Ini <span style='color:pink'>Ultah</span> 😆</span>
+	<span>Ciee.. Ada yang Ultah Nih 🤣❤️</span>
 </b></p>
 
 <p><b><img src="https://i.ibb.co.com/nnqdmMN/hbd.gif"/><br>
-	<span class="ft">Happy Birthday yaaa! 🥳</span>
+	<span class="ft">Happy Birthday my strong women,</span>
 </b></p>
 
 <p><b><img src="https://htmlku.com/0/panda/gemoy.gif"/><br>
-	<span>Moga Panjang Umur<br>dan Sehat Selalu yaa 🥰</span>
+	<span>Nambah tua aja ya, hehe</span>
+</b></p>
+
+<p><b><img src="https://feeldreams.github.io/pandapanah.gif"/><br>
+	<span>Happy birthday my strong women,<br>semoga panjang umur😊😆❤️</span>
+</b></p>
+
+<p><b><img src="https://feeldreams.github.io/weee.gif"/><br>
+	<span>tetep jadi strong women yaa<br>apapun keadaannya jangan pernah nyerah🌹✨🔥</span>
 </b></p>
 
      </div></div>
      
      <!-- Edit Pesan Akhir di Sini -->
      <div><blockquote id='bq'>
-       <p id="teksnim"><b>Happy Level Up Day! 🥳</b></p>
-       <p id="kalimat"><span id="klganti"><b>Canda yaa wkwk 🤣</b></span><br><br>Semoga dengan bertambahnya usiamu sekarang, semesta makin sayang sama kamu yaa. Semua yang udah kamu perjuangin, semoga pelan-pelan bisa jadi nyata. Bahagia selalu, dan semoga kebahagiaan yang kamu rasakan hari ini terus berlanjut─selamanya 🫶<br><br><b><i>Best wishes for special people</i> 🥳</b><br><br><span class="ft">Happy Level Up Day! ✨</span></p>
+       <p id="teksnim"><b>dan sekali lagi<br>happy birthday<br>my strong women🌹💕</b></p>
+       <p id="kalimat"><span id="klganti"><b>Canda wkwwk :v</b></span><br><br>semoga di hari spesialmu ini<br>kamu menjadi pribadi<br>yang lebih baik❤️<br><br>semoga di umur<br>yang bertambah Ini<br>makin cantik✨<br>makin sabar, makin pinter,<br>makin banyak duitnya,<br> makin-makin pokonya deh😜<br><br>Sehat dan bahagia selalu🥰<br><br> semakin dewasa,<br>semakin banyak ujian yang datang😔<br><br>lebih dikuatkan lagi<br>hati, fisiknya dan mentalnya ya🔥💪<br><br>semangat my strong women✨💕🌹❤️<br><br>maafkan diriku,<br>karena hanya bisa ngucapin<br>selamat ulang tahun<br>lewat kata-kata😔<br><br>wish you all the best<br>My strong women✨💕❤️<br><br>diriku disini slalu mendo'akan<br>yang terbaik untukmu<br>dan untuk masa depanmu😉<br><br><br>Edited by me, ig: @qihf4😝</p>
      </blockquote></div>
      
      <!--<p id="ketgeser">Klik untuk Geser!</p>-->
@@ -379,7 +387,18 @@ function multifungsi(){
   if(thisgeser==100){Tombol.style="";setTimeout(aksibalas,150);}
 }
 
-  async function inipesan(){nama = "Kamu";window.nama = nama;mulainama();}  
+  async function inipesan(){
+    var { value: nama } = await swals.fire({
+           title: 'Masukin Nama Kamu', input: 'text',
+       });
+       if(nama && nama.length < 11){
+         window.nama = nama;
+         var elNama = document.getElementById('namapenerima'); if(elNama){elNama.textContent = nama;}
+         mulainama();
+         } else {
+           await swals.fire('Ups!', 'Nama tidak boleh kosong atau lebih dari 10 karakter, ya!');inipesan();
+    }
+  }  
   
   async function mulainama() {
     setTimeout(pgmuncul,400);
